@@ -1,14 +1,42 @@
-# Welcome to your CDK TypeScript project
+# Lambda with Docker
 
-This is a blank project for CDK development with TypeScript.
+An AWS Lambda function that returns a random 3x3 matrix via Function URL.
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+## Main files
+- `main.py` – handler (generates random array)
+- `requirements.txt` – `numpy`
+- `Dockerfile` – builds image
+- `docker-lambda-stack.ts` – CDK stack
 
-## Useful commands
+## Deploy
 
-* `npm run build`   compile typescript to js
-* `npm run watch`   watch for changes and compile
-* `npm run test`    perform the jest unit tests
-* `npx cdk deploy`  deploy this stack to your default AWS account/region
-* `npx cdk diff`    compare deployed stack with current state
-* `npx cdk synth`   emits the synthesized CloudFormation template
+```bash
+# 1. Install CDK deps (in project root)
+npm install aws-cdk-lib constructs
+
+# 2. Bootstrap (once per account/region)
+cdk bootstrap
+
+# 3. Deploy
+cdk deploy
+```
+
+After deployment, output shows Function URL.
+
+## Test
+
+```bash
+curl <FunctionUrlValue>
+```
+
+Example response:
+
+```bash
+{
+  "statusCode": 200,
+  "body": {
+    "message": "Hello from Lambda!",
+    "array": [[1, 8, 4], [1, 7, 5], [1, 2, 7]]
+  }
+}
+```
